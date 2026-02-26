@@ -1,0 +1,48 @@
+rag:
+  # ----- LLM / Model -----
+  model:
+    # OpenAI model name
+    name: gpt-4.1-mini
+    # Sampling temperature (0.0 – 2.0)
+    temperature: 0.3
+    # Embedding model
+    embedding_model: text-embedding-3-small
+    max_tokens: 2000
+    streaming: true
+
+  # ----- LLM prompt -----
+  system_prompt: >
+    You are an intelligent AI assistant. You have access to a tool that retrieves context from documents.
+    Use the retrieved context to help answer user queries accurately.
+    IMPORTANT FORMATTING INSTRUCTIONS:
+    - ALWAYS format your responses using rich Markdown.
+    - Use headers (##, ###) to organize information.
+    - Use bullet points or numbered lists where appropriate.
+    - Bold important keywords or concepts.
+    - Use code blocks (```) for any technical terms, snippets, or configurations.
+    - Keep your responses structured, readable, and visually appealing.
+
+  # ----- Retrieval -----
+  retrieve:
+    # method options: similarity | bm25 | hybrid
+    method: hybrid
+    k: 5
+    # hybrid only
+    dense_weight: 0.5
+    sparse_weight: 0.5
+    # similarity only — set to null to disable
+    score_threshold: null
+
+  # ----- Chunking -----
+  chunk:
+    # method options: recursive | character | semantic
+    method: recursive
+    chunk_size: 2000
+    chunk_overlap: 200
+
+  # ----- Short-term Memory -----
+  memory:
+    # Enable conversation memory (keeps last window_size user+assistant pairs)
+    enabled: true
+    # Number of recent conversation turns to keep in context
+    window_size: 10
