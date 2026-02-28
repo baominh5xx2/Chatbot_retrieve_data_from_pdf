@@ -3,7 +3,7 @@
 Chào mừng bạn đến với **RAG Web UI** - Một dự án Chatbot tích hợp công nghệ RAG (Retrieval-Augmented Generation) để hỗ trợ người dùng truy xuất và hỏi đáp dựa trên dữ liệu từ các file PDF, HTML hoặc văn bản.
 
 Dự án này được chia thành 2 phần chính:
-- **[Backend](./backend/)**: API xử lý chat, RAG, nhúng dữ liệu (LangChain, FastAPI).
+- **[Backend](./Backend/)**: API xử lý chat, RAG, nhúng dữ liệu (LangChain, FastAPI).
 - **[Frontend](./Frontend/)**: Giao diện người dùng web (Next.js, Tailwind CSS).
 
 ## ✨ Kiến trúc tổng quan
@@ -36,7 +36,7 @@ Bạn cần chạy đồng thời cả **Backend** và **Frontend** để hệ t
 - Khởi tạo file biến môi trường: `copy .env.example .env` và điền `OPENAI_API_KEY`.
 - Chạy server: `uv run app/main.py` (hoặc `uv run main.py`)
 
-👉 **Chi tiết xem tại:** [backend/README.md](./backend/README.md)
+👉 **Chi tiết xem tại:** [backend/README.md](./Backend/README.md)
 
 ### 2. Phía Frontend (Next.js)
 - Mở một Terminal khác và di chuyển vào thư mục frontend: `cd Frontend`
@@ -44,3 +44,4 @@ Bạn cần chạy đồng thời cả **Backend** và **Frontend** để hệ t
 - Chạy ứng dụng: `npm run dev`
 
 👉 **Chi tiết xem tại:** [Frontend/README.md](./Frontend/README.md)
+
